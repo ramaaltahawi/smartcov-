@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>الخدمات | Smartcov Services</title>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f9fc;
+    color: #333333;
+}
+nav {
+    background-color: #1b6ea8;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 30px;
+    color: black; /* تم التغيير من أبيض إلى أسود */
+}
+nav .logo {
+    font-size:20px;
+    font-weight:bold;
+}
+nav ul {
+    list-style:none;
+    display:flex;
+    margin:0;
+    padding:0;
+    gap:20px;
+}
+nav ul li a {
+    color:black; /* تم التغيير من أبيض إلى أسود */
+    text-decoration:none;
+    font-size:15px;
+    transition:0.3s;
+}
+nav ul li a:hover {
+    text-decoration:underline;
+}
+header {
+    background-color: rgb(255,253,253);
+    color:#1b6ea8;
+    padding:20px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+.container {
+    max-width:1100px;
+    margin:30px auto;
+    padding:10px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap:20px;
+}
+.service-card {
+    background-color: rgb(247,244,244);
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    padding:20px;
+    transition:transform 0.3s;
+}
+.service-card:hover {
+    transform: translateY(-5px);
+}
+h3 {
+    color:#1b6ea8;
+    margin-bottom:10px;
+    font-size:20px;
+}
+ul {
+    list-style:none;
+    padding:0;
+    margin:10px 0;
+}
+ul li {
+    background:#f0f4f8;
+    margin:5px 0;
+    padding:8px;
+    border-radius:8px;
+    font-size:14px;
+}
+button {
+    display:block;
+    width:100%;
+    background-color:#1b6ea8;
+    color: black;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+    transition:background-color 0.3s;
+    margin-top:15px;
+}
+button:hover {
+    background-color:#155b8b;
+}
+footer {
+    background:#eaeff3;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+</style>
+</head>
+<body>
+<nav>
+    <div class="logo">Smartcov Services</div>
+    <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="services.html">الخدمات</a></li>
+        <li><a href="booking.html">الحجز</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+    </ul>
+</nav>
+<header>الخدمات المتاحة</header>
+<div class="container">
+    <div class="service-card">
+        <h3>استخراج هوية</h3>
+        <ul><li>صورة شخصية</li><li>بيان عائلي</li></ul>
+        <button onclick="bookService('استخراج هوية')">احجز الآن</button>
+    </div>
+    <div class="service-card">
+        <h3>تسجيل مولود</h3>
+        <ul><li>شهادة ميلاد</li><li>بيان عائلي</li></ul>
+        <button onclick="bookService('تسجيل مولود')">احجز الآن</button>
+    </div>
+    <div class="service-card">
+        <h3>استخراج جواز سفر</h3>
+        <ul><li>صورة شخصية</li><li>شهادة عمل</li><li>صورة هوية</li></ul>
+        <button onclick="bookService('استخراج جواز سفر')">احجز الآن</button>
+    </div>
+    <div class="service-card">
+        <h3>تجديد جواز سفر</h3>
+        <ul><li>صورة عن الجواز القديم</li><li>صورة شخصية</li><li>صورة هوية</li></ul>
+        <button onclick="bookService('تجديد جواز سفر')">احجز الآن</button>
+    </div>
+    <div class="service-card">
+        <h3>استخراج شهادة ميلاد</h3>
+        <ul><li>بيان عائلي</li></ul>
+        <button onclick="bookService('استخراج شهادة ميلاد')">احجز الآن</button>
+    </div>
+    <div class="service-card">
+        <h3>تسجيل مركبة</h3>
+        <ul><li>صورة عن الميكانيك</li><li>بيان جمركي</li><li>تاريخ التسجيل</li></ul>
+        <button onclick="bookService('تسجيل مركبة')">احجز الآن</button>
+    </div>
+</div>
+<footer>© Smartcov Services</footer>
+<script>
+
+function bookService(serviceName) {
+    localStorage.setItem('selectedService', serviceName);
+    window.location.href = 'booking.html';
+}
+</script>
+</body>
+</html>

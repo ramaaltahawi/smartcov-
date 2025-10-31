@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حجز — Smartcov Services</title>
+<style>
+body { font-family: 'Segoe UI', Tahoma, sans-serif; margin:0; background:#f7f9fc }
+nav { background:#1b6ea8; padding:10px 30px; color:#fff; display:flex; justify-content:space-between; }
+nav ul { list-style:none; display:flex; gap:20px; margin:0; }
+nav ul li a { color:white; text-decoration:none; }
+header { background:#fff; color:#1b6ea8; text-align:center; padding:20px; font-size:24px; font-weight:bold; }
+.container { max-width:900px; margin:40px auto; padding:20px; background:#fff; border-radius:15px; box-shadow:0 3px 10px rgba(0,0,0,0.1); }
+input, select, textarea { width:100%; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:8px; }
+.btn { background:#1b6ea8; color:#fff; padding:12px; border:none; border-radius:10px; font-size:16px; cursor:pointer; width:100%; }
+.btn:hover { background-color:#155b8b; }
+</style>
+</head>
+<body>
+<nav>
+    <div class="logo">Smartcov Services</div>
+    <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="services.html">الخدمات</a></li>
+        <li><a href="booking.html">الحجز</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+    </ul>
+</nav>
+<header>نموذج حجز موعد</header>
+<div class="container">
+<form id="bookingForm">
+    <label>الاسم الكامل</label>
+    <input type="text" id="fullName" required>
+    <label>رقم الهوية</label>
+    <input type="text" id="idNumber" required>
+    <label>البريد الإلكتروني</label>
+    <input type="email" id="email" required>
+    <label>رقم الموبايل</label>
+    <input type="tel" id="mobile" required>
+    <label>الخدمة</label>
+    <select id="serviceSelect" required>
+        <option value="" disabled selected>اختر الخدمة...</option>
+        <option>استخراج هوية</option>
+        <option>تسجيل مولود</option>
+        <option>استخراج جواز سفر</option>
+        <option>تجديد جواز سفر</option>
+        <option>استخراج شهادة ميلاد</option>
+        <option>تسجيل مركبة</option>
+    </select>
+    <label>التاريخ</label>
+    <input type="date" id="dateInput" required>
+    <label>الوقت</label>
+    <input type="time" id="timeInput" required>
+    <label>ملاحظات</label>
+    <textarea id="notes" rows="3"></textarea>
+    <label>طريقة التأكيد</label>
+    <select id="notifyMethod" required>
+        <option value="" disabled selected>اختر طريقة واحدة</option>
+        <option value="email">البريد الإلكتروني</option>
+        <option value="sms">SMS</option>
+    </select>
+    <button type="submit" class="btn">احجز الآن</button>
+</form>
+</div>
+<footer style="text-align:center; padding:10px; color:#777;">© Smartcov Services</footer>
+
+<script>
+// كود الحجز
+document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = {
+        FullName: fullName.value,
+        IdentityNumber: idNumber.value,
+        Email: email.value,
+        Mobile: mobile.value,
+        ServiceType: serviceSelect.value,
+        AppointmentDate: dateInput.value,
+        AppointmentTime: timeInput.value,
+        Notes: notes.value
+    };
+    try {
+        await fetch("http://localhost:3000/appointments", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+        alert(`تم الحجز بنجاح، سيتم إرسال التأكيد عبر ${notifyMethod.value === "email" ? "البريد الإلكتروني" : "SMS"}`);
+    } catch (err) {
+        alert("حدث خطأ أثناء الحجز");
+    }
+});
+
+
+window.onload = () => {
+    const s = localStorage.getItem("selectedService");
+    if(s) serviceSelect.value = s;
+};
+</script>
+</body>
+</html>
